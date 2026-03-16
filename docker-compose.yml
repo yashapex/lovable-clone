@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_DB: testDB
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Familyyg1@
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  minio:
+    image: minio/minio
+    container_name: minio
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin123
+    volumes:
+      - ./data/minio:/data
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  stripe:
+    image: stripe/stripe-cli
+    container_name: stripe
+    command: listen --forward-to host.docker.internal:8080/api/webhooks/payment
+    environment:
+      STRIPE_API_KEY: sk_test_51SmBWr7JAfiGUfPNew4tBEEByMuCzAqruvsi52KdxLxI9Kjpmeq1tSzC0rTHEz5FuBcnzTt9fhe1ovq3BjGpIL9x00o68klALh

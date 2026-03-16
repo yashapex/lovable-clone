@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: lovable-clone
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testDB
+    username: postgres
+    password: Familyyg1@
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  ai:
+    openai:
+      api-key: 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
+      #      api-key: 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
+      #      base-url: https://openrouter.ai/api
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.0
+
+
+jwt:
+  secret-key: awefwewee81we89612wefawe9955559ec59wef
+
+stripe:
+  api:
+    secret: sk_test_51SmBWr7JAfiGUfPNew4tBEEByMuCzAqruvsi52KdxLxI9Kjpmeq1tSzC0rTHEz5FuBcnzTt9fhe1ovq3BjGpIL9x00o68klALh
+  webhook:
+    secret: whsec_3d6e14f0aa464e93db6bf7f834122de5f79e3cd502e727f7a714997db77d7be2
+
+client.url: http://localhost:8080
+
+logging:
+  level:
+    org.springframework.ai:
+      chat.client: DEBUG
+
+minio:
+  url: http://localhost:9000
+  access-key: admin
+  secret-key: admin123
+  project-bucket: projects
+
